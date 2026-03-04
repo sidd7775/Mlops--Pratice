@@ -1,4 +1,5 @@
 import pandas as pd
+import joblib
 from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder
@@ -36,6 +37,8 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 pipe.fit(X_train, y_train)
+joblib.dump(pipe, "models/classififcation.model.pkl")
+print("Classification model saved")
 pred = pipe.predict(X_test)
 
 print("Classification results (predict high_fare: total_amount > 20)")
