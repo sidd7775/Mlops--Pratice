@@ -49,14 +49,19 @@ preprocess = ColumnTransformer(
     ]
 )
 
-# 5) Model
-model = LinearRegression()
 
-pipe = Pipeline(steps=[("preprocess", preprocess), ("model", model)])
 
-# 6) Train / test split
+# 5) Train / test split
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
+)
+
+# 6) Model  
+model = LinearRegression()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+pipe = Pipeline(steps=[("preprocess", preprocess), ("model", model)]
 )
 
 # 7) Train
