@@ -9,9 +9,11 @@ import numpy as np
 import joblib
 
 
-
 # 1) Load data
-df = pd.read_parquet("data/green_tripdata_2021-01.parquet")
+df_jan =  pd.read_parquet("data/green_tripdata_2021-01.parquet")
+df_feb = pd.read_parquet("data/green_tripdata_2021-02.parquet")
+
+df = pd.concat([df_jan, df_feb], ignore_index=True)
 
 # 2) Basic cleaning (remove obviously invalid values)
 df = df.dropna(subset=["trip_distance", "fare_amount", "total_amount"])
